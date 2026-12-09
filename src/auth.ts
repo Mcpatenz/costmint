@@ -74,3 +74,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
   },
 });
+
+export async function getOptionalSession() {
+  if (!process.env.AUTH_SECRET && !process.env.NEXTAUTH_SECRET) return null;
+
+  try {
+    return await auth();
+  } catch {
+    return null;
+  }
+}

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { auth, signOut } from "@/auth";
+import { getOptionalSession, signOut } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function NavAuth() {
   await connection();
-  const session = await auth().catch(() => null);
+  const session = await getOptionalSession();
 
   if (session?.user) {
     const dbUser = await prisma.user.findUnique({
