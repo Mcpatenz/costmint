@@ -7,6 +7,7 @@ import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { sendMail } from "@/lib/mail";
+import { getRequestOrigin } from "@/lib/request-origin";
 
 const schema = z.object({
   email: z.string().email(),
@@ -33,10 +34,12 @@ async function forgotPasswordAction(formData: FormData) {
     });
 
     try {
+      const origin = await getRequestOrigin();
+
       await sendMail({
         to: email,
         subject: "Your CostMint temporary password",
-        text: `Hi${user.name ? ` ${user.name}` : ""},\n\nYour temporary CostMint password is: ${tempPassword}\n\nSign in at ${process.env.NEXTAUTH_URL || "http://localhost:3000"}/login and then change your password from your profile.\n`,
+        text: `Hi${user.name ? ` ${user.name}` : ""},\n\nYour temporary CostMint password is: ${tempPassword}\n\nSign in at ${origin}/login and then change your password from your profile.\n`,
         html: `<p>Hi${user.name ? ` ${user.name}` : ""},</p><p>Your temporary CostMint password is:</p><p style="font-size:18px;font-weight:700;letter-spacing:1px">${tempPassword}</p><p>Sign in and then change your password from your profile.</p>`,
       });
     } catch (error) {
