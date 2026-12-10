@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { auth } from "@/auth";
+import { getOptionalSession } from "@/auth";
 import { PasswordInput } from "@/components/password-input";
 import { registerAction } from "./actions";
 
 export const instant = false;
 
 export default async function RegisterPage() {
-  const session = await auth();
+  const session = await getOptionalSession();
   if (session?.user) redirect("/dashboard");
 
   return (

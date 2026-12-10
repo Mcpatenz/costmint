@@ -15,6 +15,7 @@ const schema = z.object({
 export async function registerAction(formData: FormData) {
   const from = String(formData.get("from") || "");
   const invalidTarget = from === "modal" ? "/?auth=register&error=invalid" : "/register?error=invalid";
+  const unavailableTarget = from === "modal" ? "/?auth=register&error=unavailable" : "/register?error=unavailable";
   const existsTarget = from === "modal" ? "/?auth=login&error=exists" : "/login?error=exists";
   const successTarget = from === "modal" ? "/?auth=login&registered=1" : "/login?registered=1";
   const parsed = schema.safeParse({
@@ -25,6 +26,10 @@ export async function registerAction(formData: FormData) {
   if (!parsed.success) {
     redirect(invalidTarget);
   }
+  if (!process.env.DATABASE_URL) {
+    redirect(unavailableTarget);
+  }
+
   const email = parsed.data.email.toLowerCase();
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
