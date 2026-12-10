@@ -21,6 +21,9 @@ export function AuthToast() {
     if (error === "exists") {
       toast.error("Email already registered. Please log in.");
     }
+    if (error === "unavailable") {
+      toast.error("Account creation is temporarily unavailable. Please try again later.");
+    }
     if (error === "invalid") {
       toast.error(pathname === "/" && searchParams.get("auth") === "register"
         ? "Check your details and try again."
