@@ -35,6 +35,18 @@ npx prisma migrate deploy
 
 ## 3. Deploy to Vercel
 
+### Dashboard
+
+1. Push the repository to GitHub, then in Vercel choose **Add New → Project**
+   and import the repository. Vercel detects Next.js; keep the default build
+   settings (`npm run build`, output handled automatically).
+2. Add the environment variables from the table below (**Production** and
+   **Preview**), then press **Deploy**.
+3. After the first deploy, set `NEXTAUTH_URL` to the real deployment URL and
+   redeploy.
+
+### CLI
+
 ```bash
 vercel login
 vercel link          # link this folder to a Vercel project
