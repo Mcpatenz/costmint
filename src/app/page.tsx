@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { auth } from "@/auth";
+import { getOptionalSession } from "@/auth";
 import { AuthModal } from "@/components/auth-modal";
 import { FeatureRibbon } from "@/components/feature-ribbon";
 import { Hero } from "@/components/hero";
@@ -72,7 +72,7 @@ export default async function Home({
   searchParams: Promise<{ auth?: string; error?: string; registered?: string }>;
 }) {
   await connection();
-  const session = await auth().catch(() => null);
+  const session = await getOptionalSession();
   if (session?.user) redirect("/dashboard");
   const sp = await searchParams;
   const authMode = sp.auth === "register" ? "register" : sp.auth === "login" ? "login" : null;
